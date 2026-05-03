@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_system_error_log_tree" model="ir.ui.view">
+        <field name="name">system.error.log.tree</field>
+        <field name="model">system.error.log</field>
+        <field name="arch" type="xml">
+            <tree string="Error Logs" create="0" delete="0" default_order="last_seen desc" decoration-danger="not resolved and is_critical" decoration-muted="resolved">
+                <field name="last_seen" string="Timestamp"/>
+                <field name="name"/>
+                <field name="error_type"/>
+                <field name="user_id"/>
+                <field name="request_path"/>
+                <field name="occurrence_count"/>
+                <field name="is_critical" widget="boolean_toggle" optional="hide"/>
+                <field name="resolved" widget="boolean_toggle"/>
+                <field name="ignored" widget="boolean_toggle" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_system_error_log_form" model="ir.ui.view">
+        <field name="name">system.error.log.form</field>
+        <field name="model">system.error.log</field>
+        <field name="arch" type="xml">
+            <form string="Error Detail" create="0" delete="0" duplicate="0" class="o_system_error_detail_form">
+                <header>
+                    <button name="action_mark_resolved" string="Mark Resolved" type="object" class="btn-primary" invisible="resolved"/>
+                    <button name="action_mark_unresolved" string="Mark Unresolved" type="object" invisible="not resolved"/>
+                    <button name="action_mark_ignored" string="Ignore" type="object" invisible="ignored"/>
+                    <button name="action_mark_unignored" string="Unignore" type="object" invisible="not ignored"/>
+                    <button name="action_resend_alert" string="Resend Alert" type="object" class="btn-secondary" groups="system_error_logger.group_error_logger_admin,base.group_system"/>
+                </header>
+                <sheet>
+                    <div class="o_error_title_wrap">
+                        <h1><field name="error_type" readonly="1"/>: <field name="name" readonly="1"/></h1>
+                    </div>
+
+                    <group col="2" class="o_error_meta_grid">
+                        <group string="Error Metadata">
+                            <field name="create_date" readonly="1" string="First Seen"/>
+                            <field name="last_seen" readonly="1"/>
+                            <field name="occurrence_count" readonly="1"/>
+                            <field name="user_id" readonly="1"/>
+                            <field name="resolved" readonly="1"/>
+                            <field name="resolved_by" readonly="1" invisible="not resolved"/>
+                            <field name="resolved_date" readonly="1" invisible="not resolved"/>
+                            <field name="resolution_hours" readonly="1" invisible="not resolved"/>
+                        </group>
+                        <group string="Request Context">
+                            <field name="request_method" readonly="1"/>
+                            <field name="request_path" readonly="1"/>
+                            <field name="ip_address" readonly="1" groups="system_error_logger.group_error_logger_admin,base.group_system"/>
+                            <field name="user_agent" readonly="1" groups="system_error_logger.group_error_logger_admin,base.group_system"/>
+                            <field name="is_critical" readonly="1"/>
+                            <field name="ignored"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Traceback">
+                            <field name="traceback" widget="ace" options="{'mode': 'python'}" readonly="1" groups="system_error_logger.group_error_logger_admin,base.group_system"/>
+                            <field name="traceback_html" widget="html" readonly="1" groups="system_error_logger.group_error_logger_user"/>
+                        </page>
+                        <page string="Request Parameters">
+                            <field name="request_params" readonly="1" groups="system_error_logger.group_error_logger_admin,base.group_system"/>
+                            <div class="o_form_label" groups="system_error_logger.group_error_logger_user">Request parameters are hidden for your access level.</div>
+                        </page>
+                        <page string="Notes">
+                            <field name="notes" placeholder="Add notes about root cause or fix."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_system_error_log_search" model="ir.ui.view">
+        <field name="name">system.error.log.search</field>
+        <field name="model">system.error.log</field>
+        <field name="arch" type="xml">
+            <search string="Search Errors">
+                <field name="name"/>
+                <field name="error_type"/>
+                <field name="user_id"/>
+                <field name="request_path"/>
+                <field name="traceback"/>
+                <filter name="unresolved" string="Unresolved" domain="[('resolved', '=', False), ('ignored', '=', False)]"/>
+                <filter name="resolved" string="Resolved" domain="[('resolved', '=', True)]"/>
+                <filter name="ignored" string="Ignored" domain="[('ignored', '=', True)]"/>
+                <filter name="critical" string="Critical" domain="[('is_critical', '=', True)]"/>
+                <filter name="today" string="Today" date="create_date"/>
+                <filter name="my" string="My Errors" domain="[('user_id', '=', uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_type" string="Error Type" context="{'group_by': 'error_type'}"/>
+                    <filter name="group_by_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_by_resolved" string="Resolved" context="{'group_by': 'resolved'}"/>
+                    <filter name="group_by_date" string="Date" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_system_error_log_graph_bar" model="ir.ui.view">
+        <field name="name">system.error.log.graph.bar</field>
+        <field name="model">system.error.log</field>
+        <field name="arch" type="xml">
+            <graph string="Error Trends" type="bar">
+                <field name="create_date" type="row" interval="day"/>
+                <field name="error_type" type="col"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_system_error_log_graph_pie" model="ir.ui.view">
+        <field name="name">system.error.log.graph.pie</field>
+        <field name="model">system.error.log</field>
+        <field name="arch" type="xml">
+            <graph string="Error Type Distribution" type="pie">
+                <field name="error_type" type="row"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_system_error_log_graph_line" model="ir.ui.view">
+        <field name="name">system.error.log.graph.line</field>
+        <field name="model">system.error.log</field>
+        <field name="arch" type="xml">
+            <graph string="Cumulative Errors" type="line">
+                <field name="create_date" type="row" interval="day"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_system_error_log" model="ir.actions.act_window">
+        <field name="name">Error Logs</field>
+        <field name="res_model">system.error.log</field>
+        <field name="view_mode">tree,form,graph</field>
+        <field name="view_id" ref="view_system_error_log_tree"/>
+        <field name="context">{'search_default_unresolved': 1, 'create': 0}</field>
+        <field name="search_view_id" ref="view_system_error_log_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No errors logged yet.</p>
+        </field>
+    </record>
+</odoo>

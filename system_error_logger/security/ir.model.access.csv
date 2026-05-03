@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_system_error_log_user,system.error.log user,model_system_error_log,system_error_logger.group_error_logger_user,1,0,0,0
+access_system_error_log_admin,system.error.log admin,model_system_error_log,system_error_logger.group_error_logger_admin,1,1,1,1
+access_system_error_log_sysadmin,system.error.log sysadmin,model_system_error_log,base.group_system,1,1,1,1
+access_system_error_dashboard_user,system.error.dashboard user,model_system_error_dashboard,system_error_logger.group_error_logger_user,1,1,1,1
+access_system_error_dashboard_admin,system.error.dashboard admin,model_system_error_dashboard,system_error_logger.group_error_logger_admin,1,1,1,1
+access_system_error_dashboard_sysadmin,system.error.dashboard sysadmin,model_system_error_dashboard,base.group_system,1,1,1,1
+access_system_error_logger_settings_admin,system.error.logger.settings admin,model_system_error_logger_settings,system_error_logger.group_error_logger_admin,1,1,1,1
+access_system_error_logger_settings_sysadmin,system.error.logger.settings sysadmin,model_system_error_logger_settings,base.group_system,1,1,1,1

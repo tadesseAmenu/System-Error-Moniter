@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_system_monitor_root" name="System Monitor" sequence="100" web_icon="system_error_logger,static/description/icon.png" groups="base.group_system,system_error_logger.group_error_logger_user,system_error_logger.group_error_logger_admin"/>
+    <menuitem id="menu_system_error_dashboard" name="Error Dashboard" parent="menu_system_monitor_root" action="action_system_error_dashboard" sequence="5"/>
+    <menuitem id="menu_system_error_logs" name="Error Logs" parent="menu_system_monitor_root" action="action_system_error_log" sequence="10"/>
+    <menuitem id="menu_system_error_settings" name="Settings" parent="menu_system_monitor_root" action="action_system_error_logger_settings" sequence="20" groups="system_error_logger.group_error_logger_admin,base.group_system"/>
+</odoo>

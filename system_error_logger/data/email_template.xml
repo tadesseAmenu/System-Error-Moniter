@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="email_template_error_alert" model="mail.template">
+            <field name="name">System Error Alert</field>
+            <field name="model_id" ref="model_system_error_log"/>
+            <field name="subject">[System Error] ${object.error_type}: ${object.name}</field>
+            <field name="email_from">${(user.email_formatted or '')}</field>
+            <field name="body_html"><![CDATA[
+<div>
+    <p>A system error has been captured.</p>
+    <p><strong>Time:</strong> ${object.create_date}</p>
+    <p><strong>User:</strong> ${object.user_id.name or 'Anonymous'}</p>
+    <p><strong>Exception:</strong> ${object.error_type}</p>
+    <p><strong>Path:</strong> ${object.request_path or 'N/A'}</p>
+    <p><strong>Critical:</strong> ${'Yes' if object.is_critical else 'No'}</p>
+    <p><strong>Traceback:</strong></p>
+    <pre>${object.traceback or ''}</pre>
+    <p><a href="${object.get_url()}">Open this error in Odoo</a></p>
+</div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

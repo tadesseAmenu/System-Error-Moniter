@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="param_alert_emails" model="ir.config_parameter">
+        <field name="key">system_error_logger.alert_emails</field>
+        <field name="value"></field>
+    </record>
+    <record id="param_alert_threshold" model="ir.config_parameter">
+        <field name="key">system_error_logger.alert_threshold</field>
+        <field name="value">3</field>
+    </record>
+    <record id="param_alert_critical_only" model="ir.config_parameter">
+        <field name="key">system_error_logger.alert_critical_only</field>
+        <field name="value">False</field>
+    </record>
+    <record id="param_alert_error_types" model="ir.config_parameter">
+        <field name="key">system_error_logger.alert_error_types</field>
+        <field name="value"></field>
+    </record>
+    <record id="param_log_request_params" model="ir.config_parameter">
+        <field name="key">system_error_logger.log_request_params</field>
+        <field name="value">True</field>
+    </record>
+    <record id="param_retention_days" model="ir.config_parameter">
+        <field name="key">system_error_logger.retention_days</field>
+        <field name="value">180</field>
+    </record>
+</odoo>

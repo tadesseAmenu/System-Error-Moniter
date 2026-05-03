@@ -1,0 +1,571 @@
+/* ============================================
+   SYSTEM ERROR DASHBOARD - MODERN UPGRADE
+   ============================================ */
+
+:root {
+  /* Color palette */
+  --error-red: #c62828;
+  --error-red-light: #ef5350;
+  --error-red-bg: rgba(198, 40, 40, 0.08);
+  --warning-amber: #dd8a12;
+  --warning-amber-bg: rgba(239, 108, 0, 0.08);
+  --text-primary: #1f2937;
+  --text-secondary: #5f6b7a;
+  --text-muted: #6c7a8e;
+  --bg-white: #ffffff;
+  --bg-light: #f8fafc;
+  --bg-gradient: linear-gradient(180deg, #f5f7fa 0%, #edf2f7 100%);
+  --border-light: #dce3eb;
+  --border-medium: #d6dbe3;
+  --shadow-sm: 0 4px 12px rgba(18, 30, 52, 0.06);
+  --shadow-md: 0 10px 26px rgba(22, 30, 46, 0.07);
+  --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.08);
+  --transition-speed: 0.2s;
+  --border-radius-card: 12px;
+  --border-radius-element: 8px;
+  --font-family-base: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+/* Background & sheet */
+.o_system_error_dashboard_form .o_form_sheet_bg {
+  background:
+    radial-gradient(circle at 8% 12%, var(--error-red-bg) 0%, rgba(198, 40, 40, 0) 40%),
+    radial-gradient(circle at 92% 85%, var(--warning-amber-bg) 0%, rgba(239, 108, 0, 0) 35%),
+    var(--bg-gradient);
+}
+
+.o_system_error_dashboard_form .o_form_sheet {
+  max-width: 1500px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-white);
+  transition: box-shadow var(--transition-speed) ease;
+}
+
+.o_system_error_dashboard_form .o_form_sheet:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* Header */
+.o_system_error_dashboard_form .o_err_dash_header h1 {
+  font-size: clamp(1.5rem, 5vw, 1.75rem);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.o_system_error_dashboard_form .o_err_dash_header p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+
+/* KPI Cards */
+.o_system_error_dashboard_form .o_kpi_card {
+  border: 1px solid var(--border-medium);
+  border-radius: var(--border-radius-card);
+  background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-light) 100%);
+  box-shadow: var(--shadow-sm);
+  padding: 0.75rem 1rem;
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.o_system_error_dashboard_form .o_kpi_card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.o_system_error_dashboard_form .o_kpi_warn {
+  border-left: 4px solid var(--error-red);
+}
+
+.o_system_error_dashboard_form .o_kpi_amber {
+  border-left: 4px solid var(--warning-amber);
+}
+
+/* KPI values */
+.o_system_error_dashboard_form .o_field_widget[name="total_errors"],
+.o_system_error_dashboard_form .o_field_widget[name="unresolved_errors"],
+.o_system_error_dashboard_form .o_field_widget[name="errors_last_24h"],
+.o_system_error_dashboard_form .o_field_widget[name="avg_resolution_time"],
+.o_system_error_dashboard_form .o_field_widget[name="top_error_type"] {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.o_system_error_dashboard_form .o_field_widget[name="unresolved_errors"],
+.o_system_error_dashboard_form .o_field_widget[name="errors_last_24h"] {
+  color: var(--error-red);
+}
+
+.o_system_error_dashboard_form .o_field_widget[name="avg_resolution_time"] {
+  color: var(--warning-amber);
+}
+
+/* Groups & Layout */
+.o_system_error_dashboard_form .o_group {
+  margin-bottom: 0.75rem;
+}
+
+/* Chart containers */
+.o_system_error_dashboard_form .o_err_chart_row > .o_group {
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-card);
+  background: var(--bg-white);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem;
+  min-height: 280px;
+  transition: box-shadow var(--transition-speed) ease;
+}
+
+.o_system_error_dashboard_form .o_err_chart_row > .o_group:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.o_system_error_dashboard_form .o_err_chart_row {
+  align-items: stretch;
+}
+
+/* Group separators */
+.o_system_error_dashboard_form .o_group .o_horizontal_separator {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  border-bottom: 0;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+/* Action buttons in chart cards */
+.o_system_error_dashboard_form .o_err_action_buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.o_system_error_dashboard_form .o_err_action_buttons .btn {
+  border-radius: var(--border-radius-element);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border-medium);
+  box-shadow: 0 2px 6px rgba(17, 24, 39, 0.08);
+  transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.o_system_error_dashboard_form .o_err_action_buttons .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(17, 24, 39, 0.14);
+}
+
+.o_system_error_dashboard_form .o_err_action_buttons .btn.btn-primary {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+}
+
+.o_system_error_dashboard_form .o_err_action_buttons .btn.btn-primary:hover {
+  background: #0d6760;
+  border-color: #0d6760;
+}
+
+.o_system_error_dashboard_form .o_err_action_buttons .btn.btn-secondary {
+  background: #eef3f9;
+  border-color: #d7dfe9;
+  color: var(--text-primary);
+}
+
+.o_system_error_dashboard_form .o_err_action_buttons .btn.btn-secondary:hover {
+  background: #e5ecf5;
+  border-color: #cfd9e6;
+}
+
+/* Buttons (statusbar, save, cancel) */
+.o_system_error_dashboard_form .o_statusbar_buttons .btn,
+.o_system_error_dashboard_form .o_form_button_save,
+.o_system_error_dashboard_form .o_form_button_cancel,
+.o_system_error_dashboard_form .o_form_statusbar .btn {
+  border-radius: var(--border-radius-element);
+  font-size: 0.8125rem;
+  padding: 0.375rem 0.75rem;
+  transition: background-color var(--transition-speed) ease, transform var(--transition-speed) ease;
+}
+
+.o_system_error_dashboard_form .o_statusbar_buttons .btn:hover,
+.o_system_error_dashboard_form .o_form_button_save:hover,
+.o_system_error_dashboard_form .o_form_button_cancel:hover,
+.o_system_error_dashboard_form .o_form_statusbar .btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Tables */
+.o_system_error_dashboard_form .o_field_x2many_list .table thead th {
+  background: linear-gradient(180deg, #eff3f8 0%, #e6edf5 100%);
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--border-medium);
+}
+
+.o_system_error_dashboard_form .o_field_x2many_list .table tbody tr:nth-child(odd) {
+  background: #fbfcfe;
+}
+
+.o_system_error_dashboard_form .o_field_x2many_list .table tbody td {
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  padding: 0.5rem 0.75rem;
+  vertical-align: middle;
+}
+
+.o_system_error_dashboard_form .o_field_x2many_list .table tbody tr:hover {
+  background: #f2f7ff;
+  transition: background var(--transition-speed) ease;
+}
+
+/* Badges */
+.o_system_error_dashboard_form .o_field_x2many_list .badge {
+  border-radius: 999px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  transition: transform var(--transition-speed) ease;
+}
+
+.o_system_error_dashboard_form .o_field_x2many_list .badge:hover {
+  transform: scale(1.02);
+}
+
+.o_system_error_dashboard_form .o_field_x2many_list .badge.text-bg-danger {
+  background: var(--error-red) !important;
+  color: #fff !important;
+}
+
+.o_system_error_dashboard_form .o_field_x2many_list .badge.text-bg-success {
+  background: #2e7d32 !important;
+  color: #fff !important;
+}
+
+.o_system_error_dashboard_form .o_field_x2many_list .badge.text-bg-secondary,
+.o_system_error_dashboard_form .o_field_x2many_list .badge.text-bg-light {
+  background: #8a97a7 !important;
+  color: #fff !important;
+}
+
+/* Custom rows (error type, trend) */
+.o_system_error_dashboard_form .o_err_type_row,
+.o_system_error_dashboard_form .o_trend_row {
+  display: grid;
+  grid-template-columns: 1.4fr 2.2fr auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.o_system_error_dashboard_form .o_err_type_bar,
+.o_system_error_dashboard_form .o_trend_bar {
+  display: block;
+  height: 16px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--error-red) 0%, var(--error-red-light) 100%);
+  transition: width 0.3s ease;
+}
+
+.o_system_error_dashboard_form .o_trend_bar {
+  background: linear-gradient(90deg, #e57373 0%, #f8b4b4 100%);
+}
+
+/* Trend chart wrapper */
+.o_system_error_dashboard_form .o_trend_chart_wrap {
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-card);
+  padding: 0.75rem;
+  background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-light) 100%);
+}
+
+.o_system_error_dashboard_form .o_trend_svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.o_system_error_dashboard_form .o_trend_grid {
+  stroke: #dde4ee;
+  stroke-width: 1;
+}
+
+.o_system_error_dashboard_form .o_trend_area {
+  fill: rgba(210, 52, 52, 0.18);
+}
+
+.o_system_error_dashboard_form .o_trend_line {
+  fill: none;
+  stroke: #c43030;
+  stroke-width: 2.4;
+}
+
+.o_system_error_dashboard_form .o_trend_point {
+  fill: #d14343;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.o_system_error_dashboard_form .o_trend_value {
+  font-size: 0.75rem;
+  fill: var(--text-primary);
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.o_system_error_dashboard_form .o_trend_axis {
+  margin-top: 0.5rem;
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: stretch;
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+/* Error distribution */
+.o_system_error_dashboard_form .o_err_distribution_wrap {
+  display: grid;
+  grid-template-columns: minmax(170px, 220px) 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px solid var(--border-light);
+  border-radius: var(--border-radius-card);
+  padding: 0.75rem;
+  background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-light) 100%);
+}
+
+.o_system_error_dashboard_form .o_err_distribution_donut_col {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 160px;
+}
+
+.o_system_error_dashboard_form .o_err_donut {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.o_system_error_dashboard_form .o_err_donut_ring {
+  width: 130px;
+  height: 130px;
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(20, 30, 45, 0.08);
+}
+
+.o_system_error_dashboard_form .o_err_donut::after {
+  content: "";
+  position: absolute;
+  inset: 24px;
+  background: var(--bg-white);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--border-light);
+}
+
+.o_system_error_dashboard_form .o_err_donut_center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.o_system_error_dashboard_form .o_err_donut_total {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.o_system_error_dashboard_form .o_err_donut_label {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.o_system_error_dashboard_form .o_err_distribution_rows {
+  width: 100%;
+}
+
+.o_system_error_dashboard_form .o_err_distribution_meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.o_system_error_dashboard_form .o_err_distribution_meta_label,
+.o_system_error_dashboard_form .o_err_distribution_meta_total {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.o_system_error_dashboard_form .o_err_distribution_top_exception {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.625rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.o_system_error_dashboard_form .o_err_type_row {
+  display: grid;
+  grid-template-columns: 14px 1.6fr auto auto;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0.5rem 0 0.25rem;
+}
+
+.o_system_error_dashboard_form .o_err_type_dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.o_system_error_dashboard_form .o_err_type_name {
+  font-weight: 600;
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+}
+
+.o_system_error_dashboard_form .o_err_type_bar_wrap {
+  background: #eef2f8;
+  border-radius: 999px;
+  height: 7px;
+  overflow: hidden;
+  margin-left: 22px;
+}
+
+.o_system_error_dashboard_form .o_err_type_bar {
+  height: 7px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition: width 0.3s ease;
+}
+
+.o_system_error_dashboard_form .o_err_type_ratio {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #516175;
+  background: #eef3f9;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.o_system_error_dashboard_form .o_err_type_count {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .o_system_error_dashboard_form .o_err_distribution_wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .o_system_error_dashboard_form .o_err_distribution_meta {
+    flex-wrap: wrap;
+  }
+
+  .o_system_error_dashboard_form .o_err_action_buttons {
+    justify-content: flex-start;
+  }
+
+  .o_system_error_dashboard_form .o_err_donut {
+    width: 120px;
+    height: 120px;
+  }
+
+  .o_system_error_dashboard_form .o_err_donut_ring {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* ============================================
+   ERROR DETAIL FORM - UPGRADE
+   ============================================ */
+
+.o_system_error_detail_form .o_form_sheet {
+  max-width: 1500px;
+  border-radius: var(--border-radius-card);
+  box-shadow: var(--shadow-md);
+}
+
+.o_system_error_detail_form .o_error_title_wrap h1 {
+  font-size: clamp(1.5rem, 5vw, 1.75rem);
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+/* Traceback area */
+.o_system_error_detail_form .o_notebook .o_field_widget[name="traceback"] {
+  min-height: 420px;
+  font-family: 'SF Mono', 'Monaco', 'Cascadia Code', monospace;
+  font-size: 0.8125rem;
+  background: #fef9f9;
+  border-radius: var(--border-radius-element);
+  padding: 1rem;
+  border: 1px solid var(--border-light);
+  transition: box-shadow var(--transition-speed) ease;
+}
+
+.o_system_error_detail_form .o_notebook .o_field_widget[name="traceback"]:focus-within {
+  box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.2);
+  outline: none;
+}
+
+/* Custom scrollbar for traceback (optional, improves UX) */
+.o_system_error_detail_form .o_notebook .o_field_widget[name="traceback"]::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.o_system_error_detail_form .o_notebook .o_field_widget[name="traceback"]::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.o_system_error_detail_form .o_notebook .o_field_widget[name="traceback"]::-webkit-scrollbar-thumb {
+  background: #c1c9d2;
+  border-radius: 4px;
+}
+
+.o_system_error_detail_form .o_notebook .o_field_widget[name="traceback"]::-webkit-scrollbar-thumb:hover {
+  background: #a0aab5;
+}
+
+/* Focus styles for accessibility */
+.o_system_error_dashboard_form .btn:focus-visible,
+.o_system_error_detail_form .btn:focus-visible,
+.o_system_error_dashboard_form .o_field_widget:focus-visible,
+.o_system_error_detail_form .o_field_widget:focus-visible {
+  outline: 2px solid var(--error-red);
+  outline-offset: 2px;
+}

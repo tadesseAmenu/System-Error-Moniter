@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_system_error_logger_settings_form" model="ir.ui.view">
+        <field name="name">system.error.logger.settings.form</field>
+        <field name="model">system.error.logger.settings</field>
+        <field name="arch" type="xml">
+            <form string="System Error Logger Settings" create="0" delete="0" duplicate="0">
+                <sheet>
+                    <group string="Alerting" groups="system_error_logger.group_error_logger_admin,base.group_system">
+                        <field name="alert_emails" placeholder="admin@example.com,devops@example.com"/>
+                        <field name="alert_threshold"/>
+                        <field name="alert_critical_only"/>
+                        <field name="alert_error_types" placeholder="KeyError,ValueError"/>
+                    </group>
+                    <group string="Privacy and Retention" groups="system_error_logger.group_error_logger_admin,base.group_system">
+                        <field name="log_request_params"/>
+                        <field name="retention_days"/>
+                    </group>
+                    <footer>
+                        <button name="action_save" type="object" string="Save" class="btn-primary"/>
+                        <button string="Discard" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_system_error_logger_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">system.error.logger.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="view_id" ref="view_system_error_logger_settings_form"/>
+        <field name="context">{'default_alert_threshold': 3, 'default_retention_days': 180, 'create': 0}</field>
+    </record>
+</odoo>

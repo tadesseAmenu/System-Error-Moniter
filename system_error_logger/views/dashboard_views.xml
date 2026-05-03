@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_system_error_dashboard_form" model="ir.ui.view">
+        <field name="name">system.error.dashboard.form</field>
+        <field name="model">system.error.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="System Error Monitor Dashboard" create="0" delete="0" duplicate="0" class="o_system_error_dashboard_form">
+                <header>
+                    <button name="action_resolve_stale_errors" type="object" string="Resolve Stale Errors (7+ days)" class="btn-primary" groups="system_error_logger.group_error_logger_admin,base.group_system"/>
+                    <button name="action_refresh" type="object" string="Refresh" class="btn-secondary" icon="fa-refresh"/>
+                    <button name="action_generate_test_error" type="object" string="Generate Test Error" class="btn-secondary" groups="system_error_logger.group_error_logger_admin,base.group_system"/>
+                </header>
+                <sheet>
+                    <div class="o_err_dash_header">
+                        <h1>System Error Monitor Dashboard</h1>
+                        <p>Odoo System Error Monitor - Developer dashboard for real-time exception tracking and system health.</p>
+                    </div>
+
+                    <group class="o_err_dash_filter" col="2">
+                        <group>
+                            <field name="date_from"/>
+                        </group>
+                        <group>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+
+                    <group col="5" class="o_err_dash_kpis">
+                        <group string="Total Errors" class="o_kpi_card">
+                            <field name="total_errors" readonly="1" nolabel="1"/>
+                        </group>
+                        <group string="Unresolved" class="o_kpi_card o_kpi_warn">
+                            <field name="unresolved_errors" readonly="1" nolabel="1"/>
+                        </group>
+                        <group string="Errors (Last 24h)" class="o_kpi_card o_kpi_warn">
+                            <field name="errors_last_24h" readonly="1" nolabel="1"/>
+                        </group>
+                        <group string="Avg. Resolution Time" class="o_kpi_card o_kpi_amber">
+                            <field name="avg_resolution_time" readonly="1" nolabel="1"/>
+                        </group>
+                        <group string="Most Frequent Error" class="o_kpi_card">
+                            <field name="top_error_type" readonly="1" nolabel="1"/>
+                        </group>
+                    </group>
+
+                    <group col="2" class="o_err_chart_row">
+                        <group string="Operational Insights">
+                            <field name="trend_chart_html" widget="html" readonly="1" nolabel="1"/>
+                            <div class="o_err_action_buttons">
+                                <button name="action_open_unresolved" type="object" string="Open Unresolved Errors" class="btn-primary o_err_action_btn"/>
+                            </div>
+                        </group>
+                        <group string="Distribution by Exception Type">
+                            <field name="most_frequent_errors_html" widget="html" readonly="1" nolabel="1"/>
+                            <div class="o_err_action_buttons">
+                                <button name="action_open_critical" type="object" string="Open Critical Errors" class="btn-primary o_err_action_btn"/>
+                                <button name="action_open_all" type="object" string="Open Full Error List" class="btn-secondary o_err_action_btn"/>
+                            </div>
+                        </group>
+                    </group>
+
+                    <separator string="Recent Unresolved Errors"/>
+                    <field name="recent_error_ids" nolabel="1" readonly="1">
+                        <tree string="Recent Errors" default_order="last_seen desc">
+                            <field name="last_seen" string="Date"/>
+                            <field name="error_type" string="Exception Type"/>
+                            <field name="name"/>
+                            <field name="request_path" string="Exception URL"/>
+                            <field name="user_id"/>
+                            <field name="status_display" widget="badge" decoration-danger="status_display == 'unresolved'" decoration-success="status_display == 'resolved'" decoration-muted="status_display == 'ignored'" string="Status"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_system_error_dashboard" model="ir.actions.act_window">
+        <field name="name">Error Dashboard</field>
+        <field name="res_model">system.error.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="view_id" ref="view_system_error_dashboard_form"/>
+        <field name="context">{'create': 0}</field>
+    </record>
+</odoo>
